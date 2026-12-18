@@ -1,0 +1,12 @@
+# griffinkatz.co: all crawlers welcome, including search and AI-search crawlers.
+User-agent: *
+Allow: /
+
+# Named explicitly so ChatGPT search and Perplexity can cite this site.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://griffinkatz.co/sitemap.xml
