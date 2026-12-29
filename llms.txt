@@ -1,13 +1,16 @@
 # Griffin Katz
 
-> Official website of Griffin Katz (Griffin I. Katz, DHSc, MHA), a New York-based healthcare revenue-cycle executive, published health scientist, and founder and CEO of Precertif.ai, an AI platform that predicts and prevents medical claim denials. Several people share the name Griffin Katz; this site is about the healthcare executive and founder and CEO of Precertif.ai.
+> Official website of Griffin Katz (Griffin I. Katz, DHSc, MHA), a New York-based founder and healthcare revenue cycle and AI strategy leader. He is the founder and CEO of Medformics and Precertif.ai, an AI platform that scores claims and prior authorizations for denial risk. Several people share the name Griffin Katz; this site is about the healthcare executive and founder and CEO of Precertif.ai.
 
 ## Key facts
-- Founder and CEO, Precertif.ai (https://www.precertif.ai/)
-- Founder and CEO, Medformics (healthcare technology)
-- Previously: Revenue Management Analyst, NYC Health + Hospitals; Senior Healthcare Consultant, Guidehouse
-- Education: DHSc (summa cum laude; specialty in endocrine metabolism, diabetes, and obesity), Touro University, The Edith Neumann School of Health and Human Services; MD coursework, American University of the Caribbean School of Medicine; MHA, NYU Robert F. Wagner Graduate School of Public Service; B.S., University of Michigan
-- Certifications: HFMA CHFP, CRCR, CSBI, CSPR
+- Founder & Chief Executive Officer, Medformics / Precertif.ai (https://www.precertif.ai/), Dec 2023 to present
+- Senior Consultant, Healthcare Strategy, Operations & Innovation, Guidehouse, Nov 2022 to Nov 2023
+- Consultant, Clinical Data & Business Intelligence, H1, Apr 2022 to Nov 2022
+- Senior Analyst, Revenue Cycle Management (Strategy & Optimization), NYC Health + Hospitals, Dec 2020 to Apr 2022
+- Clinic Lead, Practice Management & Operations, Park City Physical Therapy, Sep 2018 to Dec 2020
+- Student Research Associate, Orthopaedics & Rehabilitation, Yale School of Medicine, Aug 2008 to Aug 2013
+- Education: DHSc, summa cum laude, Touro University, The Edith Neumann School of Health and Human Services (2022 to 2025; specialty in endocrine metabolism, diabetes, and obesity); MHA, NYU Robert F. Wagner Graduate School of Public Service (2018 to 2021); MD coursework, American University of the Caribbean School of Medicine (2016 to 2018); BS, Movement Science, University of Michigan (2012 to 2016)
+- Certifications: HFMA CSBI (Mar 2020), CHFP (May 2020), CRCR (Apr 2022), CSPR (Oct 2022)
 - ORCID: https://orcid.org/0009-0005-4153-2913
 - Google Scholar: https://scholar.google.com/citations?user=e3M2wd8AAAAJ
 - LinkedIn: https://www.linkedin.com/in/griffinkatz/
@@ -19,3 +22,4 @@
 - [Biography](https://griffinkatz.co/): background, work, research, credentials
 - [Publications and patents](https://griffinkatz.co/publications/): peer-reviewed papers and patent filings
 - [Media kit](https://griffinkatz.co/media-kit/): official bios, name guidance, speaking topics
+- [Privacy](https://griffinkatz.co/privacy/): how the site handles information
