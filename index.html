@@ -834,13 +834,16 @@ footer .in-f{position:relative;z-index:1}
 .portrait{max-width:390px;width:100%}
 .portrait picture,.h-card .ph picture{position:absolute;inset:0}
 .portrait .cap .t-h4{white-space:nowrap;font-size:clamp(20px,1.75vw,26px)}
-/* booking button: the one green thing on the page */
-.btn[data-book]{height:68px;padding:0 10px 0 20px;background:var(--live);color:#04140b;font-size:21px;font-weight:700;letter-spacing:-.03em}
-.btn[data-book]:hover{background:#62eaa0}
-.btn[data-book] .ico{width:48px;height:48px;background:#04140b;color:var(--live);position:relative}
-.btn[data-book] .ico svg{width:24px;height:24px}
+/* booking button: solid white, the brightest block on the page */
+.btn[data-book]{height:80px;padding:0 12px 0 22px;background:#fff;color:#000;font-size:25px;font-weight:800;letter-spacing:-.035em;position:relative;z-index:3;box-shadow:0 0 0 1px #fff,0 0 34px rgba(255,255,255,.38);transition:background .3s,color .3s,box-shadow .3s}
+/* the label shrinks to fit narrow buttons so it is never cut off */
+.btn[data-book]{container-type:inline-size;gap:12px}.btn[data-book] .roll{font-size:min(1em,calc((100cqw - 70px)/8.6));white-space:nowrap;flex:none}.btn[data-book] .ico{flex:none}
+@media (min-width:641px) and (max-width:1023px){.cta{grid-template-columns:1fr}.cta .r{border-left:0;border-top:1px solid var(--line)}}
+.btn[data-book]:hover{background:#000;color:#fff;box-shadow:0 0 0 2px #fff,0 0 46px rgba(255,255,255,.5)}
+.btn[data-book] .ico{width:56px;height:56px;background:#000;color:#fff;position:relative;transition:background .3s,color .3s}.btn[data-book]:hover .ico{background:#fff;color:#000}
+.btn[data-book] .ico svg{width:28px;height:28px}
 .btn[data-book]:hover .ico{transform:none}
-.btn[data-book] .ico:after{content:"";position:absolute;inset:0;border:2px solid #04140b;animation:bookring 2.2s var(--ease) infinite}
+.btn[data-book] .ico:after{content:"";position:absolute;inset:0;border:2px solid #000;animation:bookring 2.2s var(--ease) infinite}
 @keyframes bookring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}
 /* citations badge */
 .h-proof{gap:12px;bottom:32px;flex-direction:column;align-items:flex-start}
@@ -880,7 +883,7 @@ footer .in-f{position:relative;z-index:1}
 @media (max-width:900px){.acc .p:not(.on) .short{display:inline;font-size:18px;margin-left:12px}}
 @media (max-width:1279px){.h-tag{display:none}}
 @media (min-width:1280px){.h-tag{left:calc(var(--pad) + 390px)!important;width:calc(100vw - 2*var(--pad) - var(--cardw) - 48px - 390px)!important;font-size:clamp(17px,1.5vw,26px)!important}}
-@media (max-width:640px){.h-proof{display:none}.proc-side{grid-template-columns:1fr}.btn[data-book]{height:62px;font-size:19px}.portrait{max-width:none}}
+@media (max-width:640px){.h-proof{display:none}.proc-side{grid-template-columns:1fr}.btn[data-book]{height:72px;font-size:23px}.portrait{max-width:none}}
 .m-cite{display:none}
 @media (max-width:640px){.m-cite{display:flex;margin-bottom:56px}.m-cite.cite{justify-content:flex-start}}
 @media (max-width:1024px) and (orientation:portrait){.h-proof{display:none}.m-cite{display:inline-flex;margin-top:56px}}
