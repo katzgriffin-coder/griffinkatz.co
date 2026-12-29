@@ -731,6 +731,8 @@ footer .in-f{position:relative;z-index:1}
 #pre.go .pl-name sup{opacity:1}
 #pre .pl-tag{margin-top:12px;font-size:clamp(14.5px,1.5vw,21.875px);color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .8s var(--ease) .75s,transform .8s var(--ease) .75s}
 #pre.go .pl-tag{opacity:1;transform:none}
+#pre .pl-tag{margin-inline:auto;max-width:min(88vw,44em,max(50vw,340px));line-height:1.45;text-wrap:balance}
+#pre .pl-tag span{white-space:nowrap}
 
 .h-card{width:300px}
 .pill.slots{border-radius:4px;background:rgba(0,0,0,.78);padding:7px 10px;gap:9px}
@@ -803,7 +805,7 @@ footer .in-f{position:relative;z-index:1}
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- PRELOADER -->
-<div id="pre" aria-hidden="true"><div class="pl"><div class="pl-name" id="pl-name">GRIFFIN KATZ<sup>©</sup></div><div class="pl-tag">Healthcare revenue-cycle executive and founder.</div></div></div>
+<div id="pre" aria-hidden="true"><div class="pl"><div class="pl-name" id="pl-name">GRIFFIN KATZ<sup>©</sup></div><div class="pl-tag"><span>Founder |</span> <span>Clinical Innovation |</span> <span>Healthcare AI |</span> <span>Revenue Cycle |</span> <span>GLP-1 Expert &amp; Published Author</span></div></div></div>
 
 <div class="rails" aria-hidden="true"></div>
 
@@ -1152,9 +1154,9 @@ const tick=()=>{const s=new Date().toLocaleTimeString("en-US",{hour:"2-digit",mi
  nm.innerHTML=[...txt].map((c,i)=>`<span class="lt" style="--x:${((i-mid)*.85).toFixed(2)}em;--dl:${(.08+order.indexOf(i)*.065).toFixed(3)}s">${c===" "?"&nbsp;":c}</span>`).join("");nm.append(sup);
  requestAnimationFrame(()=>requestAnimationFrame(()=>pre.classList.add("go")));
  const reveal=()=>{$$("#hero .mask").forEach(m=>m.classList.add("in"));$$("#hero [data-reveal]").forEach(r=>r.classList.add("in"))};
- setTimeout(()=>pre.classList.add("shrink"),1750);
- setTimeout(()=>{pre.classList.add("done");reveal()},2300);
- setTimeout(()=>{pre.style.display="none"},3100)})();
+ setTimeout(()=>pre.classList.add("shrink"),2950);
+ setTimeout(()=>{pre.classList.add("done");reveal()},3500);
+ setTimeout(()=>{pre.style.display="none"},4300)})();
 // reveal + counters
 const countUp=el=>{const end=+el.dataset.count,dur=1600,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=(end*e).toFixed(+(el.dataset.dec||0));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");$$("[data-count]",e.target).forEach(countUp);if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
