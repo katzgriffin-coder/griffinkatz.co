@@ -19,12 +19,14 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttri
 
 // hero fit-text + layout (words fill --fitw exactly; KATZ sits under GRIFFIN; the card never overlaps either word)
 const fitHero=()=>{$$("[data-fit]").forEach(el=>{const t=el.querySelector(".mask>span")||el;el.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(t);const w=r.getBoundingClientRect().width;el.style.fontSize=(100*el.clientWidth/w)+"px"});
- const w1=$(".h-w1"),w2=$(".h-w2"),bottom1=w1.offsetTop+w1.offsetHeight;w2.style.top=bottom1+"px";$(".h-since").style.top=(w2.offsetTop+w2.offsetHeight+12)+"px";
+ // the name is stretched taller (up to 1.35x) to use the height that is free above the proof row, or above the card on phones
+ const w1=$(".h-w1"),w2=$(".h-w2"),proof=$(".h-proof"),hc=$(".h-card"),H0=$("#hero").clientHeight,room=(proof.offsetHeight?proof.offsetTop-20:H0-42-(hc.offsetHeight-$(".ph",hc).offsetHeight)-Math.min(innerWidth*.62,330))-w1.offsetTop,k=Math.max(1,Math.min(1.35,room/(w1.offsetHeight+w2.offsetHeight)));
+ [w1,w2].forEach(w=>{w.style.transformOrigin="0 0";w.style.transform="scaleY("+k+")"});w2.style.top=(w1.offsetTop+w1.offsetHeight*k)+"px";$(".h-since").style.top=(w2.offsetTop+w2.offsetHeight*k+12)+"px";
  const fa=$(".f-giant .a"),fb=$(".f-giant .b");fb.style.top=fa.offsetHeight+"px";$(".f-giant").style.height=(fa.offsetHeight+fb.offsetHeight*.94)+"px";
  // stacked layout: the card fills the space left under the name, so it can grow without covering KATZ
  const card=$(".h-card"),since=$(".h-since");since.style.visibility="";
  if(matchMedia("(min-width:1025px),(min-width:641px) and (orientation:landscape)").matches){card.style.cssText=card.style.cssText.replace(/(top|width|max-height):[^;]+;?/g,"");return}
- const H=$("#hero").clientHeight,W=innerWidth,pad=w1.offsetLeft,foot=card.offsetHeight-$(".ph",card).offsetHeight,nameEnd=w2.offsetTop+w2.offsetHeight;
+ const H=$("#hero").clientHeight,W=innerWidth,pad=w1.offsetLeft,foot=card.offsetHeight-$(".ph",card).offsetHeight,nameEnd=w2.offsetTop+w2.offsetHeight*k;
  let top=since.offsetTop+since.offsetHeight+14;if(H-top-16-foot<240){since.style.visibility="hidden";top=nameEnd+14}
  card.style.top=top+"px";card.style.maxHeight=(H-top-16)+"px";card.style.width=(W>640?Math.min(W-2*pad-272,Math.max(300,(H-top-16-foot)*1.5)):W-2*pad)+"px"};
 fitHero();addEventListener("resize",()=>{fitHero();mqSpeed()});addEventListener("load",mqSpeed);mqSpeed();document.fonts&&document.fonts.ready.then(fitHero);
