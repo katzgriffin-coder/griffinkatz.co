@@ -32,8 +32,12 @@ const fitHero=()=>{$$("[data-fit]").forEach(el=>{const t=el.querySelector(".mask
  const pick=room=>{for(const m of ["p-line","p-stack","p-mini"]){proof.classList.remove("p-line","p-stack","p-mini");proof.classList.add(m);const k=[...proof.children],w=m==="p-stack"?Math.max(...k.map(x=>x.offsetWidth)):k.reduce((s,x)=>s+x.offsetWidth,12);if(w<=proof.clientWidth&&proof.offsetHeight<=room)break}return proof.offsetHeight};
  card.style.top=card.style.left=card.style.right=card.style.width=card.style.maxHeight="";
  if(matchMedia("(min-width:1025px),(min-width:641px) and (orientation:landscape)").matches){
-  const gap=Math.max(18,Math.min(44,H*.05)),min=62,ph2=pick(H-24-min-ink-gap),mid=card.offsetTop+ph.offsetHeight/2;
-  const top=Math.max(min,Math.min(mid-ink/2,H-24-ph2-gap-ink));place(top);proof.style.top=(top+ink+gap)+"px";return}
+  // clear space under the 60px header, and trim the photo a little (never below 78% of its width) so the banner fits on screen
+  if(H>500){card.style.top="92px";const f=card.offsetHeight-ph.offsetHeight,mq=$(".marquee").offsetHeight;card.style.maxHeight=Math.min(H-108,Math.max(f+card.offsetWidth*.78,H-124-mq))+"px"}
+  const gap=Math.max(18,Math.min(44,H*.05)),min=H>500?84:62,ph2=pick(H-24-min-ink-gap),mid=card.offsetTop+ph.offsetHeight/2;
+  const top=Math.max(min,Math.min(mid-ink/2,H-24-ph2-gap-ink));place(top);proof.style.top=(top+ink+gap)+"px";
+  // the hero ends just under the card, so the logo banner follows without a big empty band
+  const end=Math.max(card.offsetTop+card.offsetHeight,top+ink+gap+ph2)+32;if(H>500&&end<H)hero.style.height=$("#main").style.marginTop=end+"px";return}
  const phone=W<=640,gap=phone?20:36,top=phone?Math.max(74,Math.min(96,H*.1)):H*.1;place(top);
  const foot=card.offsetHeight-ph.offsetHeight,ph2=pick(phone?0:H-top-ink-gap*2-foot-316),y=top+ink+gap+ph2+gap,cardW=W-2*pad;
  // phones: the hero grows with its content, so a short screen never crops the face
@@ -69,7 +73,7 @@ navB.forEach(b=>b.addEventListener("click",()=>{const t=panels[b.dataset.i];leni
 const spy=()=>{let a=0;panels.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.5)a=i});navB.forEach((b,i)=>b.classList.toggle("on",i===a))};
 
 // hero parallax fade as page slides over it
-const hero=$("#hero");const heroFx=()=>{const y=scrollY,v=innerHeight;hero.style.visibility=y>Math.max(v*1.2,hero.offsetHeight)?"hidden":"visible";const flat=innerWidth<=640;hero.style.transform=flat?"none":`translateY(${-y*.25}px)`;hero.style.opacity=flat?1:1-Math.min(.6,y/v*.6)};
+const hero=$("#hero");const heroFx=()=>{const y=scrollY,v=innerHeight;hero.style.visibility=y>Math.max(v*1.2,hero.offsetHeight)?"hidden":"visible";const flat=innerWidth<=640;hero.style.opacity=flat?1:1-Math.min(.6,y/v*.6)};
 // solid top bar as soon as the page scrolls, so it never collides with text
 const hdr=$("header"),hdrFx=()=>hdr.classList.toggle("solid",scrollY>24);
 const onScroll=()=>{fill();spy();heroFx();hdrFx()};
