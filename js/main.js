@@ -17,18 +17,29 @@ const mqSpeed=()=>$$(".marquee .track").forEach(t=>{t.style.animationDuration=(t
 let lenis; if(window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches){lenis=new Lenis({lerp:.09,smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length<2)return;e.preventDefault();closeMenu();if(id==="#top"){lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:"smooth"});return}const el=$(id);el&&(lenis?lenis.scrollTo(el,{offset:-60}):el.scrollIntoView({behavior:"smooth"}))}));
 
-// hero fit-text + layout (words fill --fitw exactly; KATZ sits under GRIFFIN; the card never overlaps either word)
-const fitHero=()=>{$$("[data-fit]").forEach(el=>{const t=el.querySelector(".mask>span")||el;el.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(t);const w=r.getBoundingClientRect().width;el.style.fontSize=(100*el.clientWidth/w)+"px"});
- // the name is stretched taller (up to 1.35x) to use the height that is free above the proof row, or above the card on phones
- const w1=$(".h-w1"),w2=$(".h-w2"),proof=$(".h-proof"),hc=$(".h-card"),H0=$("#hero").clientHeight,room=(proof.offsetHeight?proof.offsetTop-20:H0-42-(hc.offsetHeight-$(".ph",hc).offsetHeight)-Math.min(innerWidth*.62,330))-w1.offsetTop,k=Math.max(1,Math.min(1.35,room/(w1.offsetHeight+w2.offsetHeight)));
- [w1,w2].forEach(w=>{w.style.transformOrigin="0 0";w.style.transform="scaleY("+k+")"});w2.style.top=(w1.offsetTop+w1.offsetHeight*k)+"px";$(".h-since").style.top=(w2.offsetTop+w2.offsetHeight*k+12)+"px";
+// hero layout: both words fill --fitw at their natural proportions (never stretched).
+// Side by side: the name is centered on the photo and the links sit below it. Stacked: name, links, card.
+const pen=document.createElement("canvas").getContext("2d");
+const fitHero=()=>{$$("[data-fit]").forEach(el=>{const t=el.querySelector(".mask>span")||el;el.style.width=el.style.marginLeft="";const base=el.clientWidth;el.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(t);const w=r.getBoundingClientRect().width;
+  // skip the blank sliver left of the first letter so G and K start on the same line
+  const cs=getComputedStyle(el);pen.font=cs.fontWeight+" 100px "+cs.fontFamily;const lb=-pen.measureText(t.textContent.trim()[0].toUpperCase()).actualBoundingBoxLeft,fs=100*base/(w-lb),sh=lb*fs/100;
+  el.style.fontSize=fs+"px";el.style.width=(base+sh)+"px";el.style.marginLeft=-sh+"px"});
  const fa=$(".f-giant .a"),fb=$(".f-giant .b");fb.style.top=fa.offsetHeight+"px";$(".f-giant").style.height=(fa.offsetHeight+fb.offsetHeight*.94)+"px";
- // stacked layout: the card fills the space left under the name, so it can grow without covering KATZ
- const card=$(".h-card"),since=$(".h-since");since.style.visibility="";
- if(matchMedia("(min-width:1025px),(min-width:641px) and (orientation:landscape)").matches){card.style.cssText=card.style.cssText.replace(/(top|width|max-height):[^;]+;?/g,"");return}
- const H=$("#hero").clientHeight,W=innerWidth,pad=w1.offsetLeft,foot=card.offsetHeight-$(".ph",card).offsetHeight,nameEnd=w2.offsetTop+w2.offsetHeight*k;
- let top=since.offsetTop+since.offsetHeight+14;if(H-top-16-foot<240){since.style.visibility="hidden";top=nameEnd+14}
- card.style.top=top+"px";card.style.maxHeight=(H-top-16)+"px";card.style.width=(W>640?Math.min(W-2*pad-272,Math.max(300,(H-top-16-foot)*1.5)):W-2*pad)+"px"};
+ const w1=$(".h-w1"),w2=$(".h-w2"),proof=$(".h-proof"),card=$(".h-card"),ph=$(".ph",card),hero=$("#hero"),W=innerWidth,pad=proof.offsetLeft;hero.style.height=$("#main").style.marginTop="";const H=hero.clientHeight;
+ const inset=parseFloat(w1.style.fontSize)*.036,ink=w1.offsetHeight+parseFloat(w2.style.fontSize)*.763-inset; // visible letters, without the line box
+ const place=top=>{w1.style.top=(top-inset)+"px";w2.style.top=(top-inset+w1.offsetHeight)+"px"};
+ // roomiest arrangement of links + badge that fits: one labelled row, two rows, or logos only
+ const pick=room=>{for(const m of ["p-line","p-stack","p-mini"]){proof.classList.remove("p-line","p-stack","p-mini");proof.classList.add(m);const k=[...proof.children],w=m==="p-stack"?Math.max(...k.map(x=>x.offsetWidth)):k.reduce((s,x)=>s+x.offsetWidth,12);if(w<=proof.clientWidth&&proof.offsetHeight<=room)break}return proof.offsetHeight};
+ card.style.top=card.style.left=card.style.right=card.style.width=card.style.maxHeight="";
+ if(matchMedia("(min-width:1025px),(min-width:641px) and (orientation:landscape)").matches){
+  const gap=Math.max(18,Math.min(44,H*.05)),min=62,ph2=pick(H-24-min-ink-gap),mid=card.offsetTop+ph.offsetHeight/2;
+  const top=Math.max(min,Math.min(mid-ink/2,H-24-ph2-gap-ink));place(top);proof.style.top=(top+ink+gap)+"px";return}
+ const phone=W<=640,gap=phone?20:36,top=phone?Math.max(74,Math.min(96,H*.1)):H*.1;place(top);
+ const foot=card.offsetHeight-ph.offsetHeight,ph2=pick(phone?0:H-top-ink-gap*2-foot-316),y=top+ink+gap+ph2+gap,cardW=W-2*pad;
+ // phones: the hero grows with its content, so a short screen never crops the face
+ const free=phone?Math.max(cardW*.62,Math.min(cardW,H-y-16-foot))+foot:H-y-16;if(phone){const need=Math.max(H,y+free+16);hero.style.height=$("#main").style.marginTop=need+"px"}proof.style.top=(top+ink+gap)+"px";
+ const cw=phone?cardW:Math.min(cardW,Math.max(320,(free-foot)*1.6));
+ card.style.top=y+"px";card.style.maxHeight=free+"px";card.style.width=cw+"px";card.style.left=(W-cw)/2+"px";card.style.right="auto"};
 fitHero();addEventListener("resize",()=>{fitHero();mqSpeed()});addEventListener("load",mqSpeed);mqSpeed();document.fonts&&document.fonts.ready.then(fitHero);
 
 // live clock
@@ -58,8 +69,10 @@ navB.forEach(b=>b.addEventListener("click",()=>{const t=panels[b.dataset.i];leni
 const spy=()=>{let a=0;panels.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.5)a=i});navB.forEach((b,i)=>b.classList.toggle("on",i===a))};
 
 // hero parallax fade as page slides over it
-const hero=$("#hero");const heroFx=()=>{const y=scrollY,v=innerHeight;hero.style.visibility=y>v*1.2?"hidden":"visible";hero.style.transform=`translateY(${-y*.25}px)`;hero.style.opacity=1-Math.min(.6,y/v*.6)};
-const onScroll=()=>{fill();spy();heroFx()};
+const hero=$("#hero");const heroFx=()=>{const y=scrollY,v=innerHeight;hero.style.visibility=y>Math.max(v*1.2,hero.offsetHeight)?"hidden":"visible";const flat=innerWidth<=640;hero.style.transform=flat?"none":`translateY(${-y*.25}px)`;hero.style.opacity=flat?1:1-Math.min(.6,y/v*.6)};
+// solid top bar as soon as the page scrolls, so it never collides with text
+const hdr=$("header"),hdrFx=()=>hdr.classList.toggle("solid",scrollY>24);
+const onScroll=()=>{fill();spy();heroFx();hdrFx()};
 (lenis?lenis.on("scroll",onScroll):addEventListener("scroll",onScroll,{passive:true}));onScroll();
 
 // process accordion
